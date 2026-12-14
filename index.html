@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="tl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>BALASA · Tong-its roguelike sa kanto</title>
+<style>
+  :root { --gold:#ffd23f; --ink:#1b2630; --cream:#f3e6c8; --wood:#7a4a24; }
+  * { box-sizing: border-box; }
+  body { margin:0; min-height:100vh; font-family: "Trebuchet MS", system-ui, sans-serif; color:var(--cream);
+         background:#0e151c url(bg.png) center/cover fixed; display:flex; align-items:center; justify-content:center; }
+  .card { width:min(560px, 92vw); margin:24px auto; padding:28px 28px 22px; text-align:center;
+          background:rgba(20,30,40,.88); border:3px solid #a8713a; border-radius:10px;
+          box-shadow: 0 0 0 3px #3a2412, 0 12px 40px rgba(0,0,0,.6); }
+  img.logo { width:min(380px, 80vw); image-rendering:auto; }
+  .tag { letter-spacing:.12em; text-transform:uppercase; font-size:13px; color:#d9c9a3; margin:4px 0 18px; }
+  .ver { font-size:15px; margin-bottom:4px; }
+  .ver b { color:var(--gold); }
+  .notes { font-size:14px; color:#cdbf9f; min-height:1.2em; margin-bottom:20px; }
+  .btns { display:flex; gap:12px; justify-content:center; flex-wrap:wrap; }
+  a.btn { display:inline-block; padding:12px 22px; border-radius:6px; font-weight:bold; letter-spacing:.06em;
+          text-decoration:none; color:#fff; border:2px solid rgba(0,0,0,.45); box-shadow: inset 0 -4px 0 rgba(0,0,0,.25); }
+  a.win { background:#2f7fd1; }  a.apk { background:#3a9a48; }
+  a.btn.off { opacity:.4; pointer-events:none; }
+  .small { font-size:12px; color:#9f9378; margin-top:18px; line-height:1.5; }
+</style>
+</head>
+<body>
+  <div class="card">
+    <img class="logo" src="logo.png" alt="BALASA">
+    <div class="tag">Tong-its roguelike sa kanto</div>
+    <div class="ver" id="ver">Kinukuha ang bersyon…</div>
+    <div class="notes" id="notes"></div>
+    <div class="btns">
+      <a class="btn win off" id="win" href="BALASA.exe" download>WINDOWS</a>
+      <a class="btn apk off" id="apk" href="BALASA.apk" download>ANDROID</a>
+    </div>
+    <div class="small">I-download minsan lang. Pagkatapos, kusa nang nag-a-update ang laro tuwing bubuksan.<br>
+      Developed by Hanz Rodil</div>
+  </div>
+<script>
+  fetch('version.json?t=' + Date.now()).then(r => r.json()).then(v => {
+    document.getElementById('ver').innerHTML = 'Pinakabago: <b>v' + v.version + '</b> · build ' + v.build;
+    document.getElementById('notes').textContent = v.notes || '';
+    const check = (id, file) => fetch(file, { method: 'HEAD' }).then(r => { if (r.ok) document.getElementById(id).classList.remove('off'); });
+    check('win', 'BALASA.exe'); check('apk', 'BALASA.apk');
+  }).catch(() => { document.getElementById('ver').textContent = 'Wala pang release.'; });
+</script>
+</body>
+</html>
